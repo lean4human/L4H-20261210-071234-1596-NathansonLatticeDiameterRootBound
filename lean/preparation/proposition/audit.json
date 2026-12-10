@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoints h = 2, k = 2 and n = 1 remain included. Zero dimension and the excluded smaller h or k are outside the source domain.",
+      "clause": "parameter-domain",
+      "conclusion": "The same universally quantified parameters feed both covering predicates, their minima and the final comparison.",
+      "definitions": "Natural numbers with these three lower bounds encode exactly the permitted integer parameters. Fin n has n coordinate positions.",
+      "dependencies": "Paper page 2 after Theorem 1 supplies the bounds on h and k. The integer-lattice notation and dimension occur on pages 1 and 3.",
+      "hypotheses": "The three implications preserve h ≥ 2, k ≥ 2 and n ≥ 1 as independent premises for the entire statement.",
+      "nonvacuity": "The premise is satisfiable, for example at h = 2, k = 3 and n = 2. The target then requires existence and the inequality.",
+      "quantifiers": "The source sets h and k to integers at least two in the paragraph before Problem 1 and uses positive lattice dimension n. The target quantifies universally over all three natural numbers.",
+      "scope_and_credit": "The parameters govern all of Nathanson’s ordinary-sumset Problem 3 in arXiv:2607.20571v1, not merely the counterexample parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All integers, including negative elements and zero, are permitted in A. The source lower bounds ensure A is nonempty.",
+      "clause": "integer-range",
+      "conclusion": "The displayed range equality in the definition is represented by exactly the same membership predicate on t.",
+      "definitions": "integerRange is a Set ℕ of cardinalities, and Finset ℤ encodes finite subsets of the integers with no duplicate elements.",
+      "dependencies": "The definition comes from paper page 1 lines 21–28 and the same range is used in both equalities in Problem 3.",
+      "hypotheses": "A.card = k is the entire size requirement in the unrestricted integer range. No finite coordinate window is imposed at this stage.",
+      "nonvacuity": "For k ≥ 2 the integers contain a k-element set and its h-fold sumset has finite cardinality. Thus integerRange is inhabited.",
+      "quantifiers": "For each h and k and potential cardinality t, membership means there exists some finite integer set A of exactly k elements with sumset size t.",
+      "scope_and_credit": "Nathanson defines the full ordinary sumset-size range. The range is shared by the compared dimensions through Theorem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case h > k is included because elements may repeat. The excluded h = 0 case does not affect the requested domain.",
+      "clause": "ordinary-sumsets",
+      "conclusion": "The cardinalities appearing in both covering predicates and integerRange are ordinary h-fold sumset cardinalities.",
+      "definitions": "With Pointwise scope, nsmulRec h A uses repeated pointwise addition of finite sets, and Finset.card counts distinct resulting sums.",
+      "dependencies": "The original definition on page 1 lines 21–24 explicitly permits repetition. Mathlib pointwise Finset addition supplies that operation.",
+      "hypotheses": "Repeated choices of a summand are allowed by ordinary addition. The target requires neither pairwise distinct summands nor h ≤ k.",
+      "nonvacuity": "Every permitted A has at least two elements and finite h-fold sums, so its ordinary sumset contributes an actual cardinality.",
+      "quantifiers": "For any qualifying finite A, the h-fold operation takes all h-term sums, with the same h as in the universal target parameters.",
+      "scope_and_credit": "Problem 3 uses the ordinary range R_Z. The restricted range and its separate questions on pages 2–3 have distinct scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero coordinate and upper endpoint D are permitted in every coordinate. Dimension n = 1 recovers a single closed integer interval.",
+      "clause": "closed-lattice-domain",
+      "conclusion": "The two bounded cardinality sets use identical ordinary summation with coordinatewise vector addition in the lattice case.",
+      "definitions": "Finset.Icc 0 (D : ℤ) includes all integers from zero through D. Fintype.piFinset forms the product of those intervals across Fin n.",
+      "dependencies": "Paper page 3 lines 125–134 defines the infinity norm and translates a set of diameter d into the closed cube [0,d]^n.",
+      "hypotheses": "The inclusion A ⊆ the corresponding finite window imposes every coordinate bound, while A.card = k preserves the number of points.",
+      "nonvacuity": "A sufficiently large interval contains k distinct integers and embeds along a single coordinate in any positive-dimensional cube.",
+      "quantifiers": "For every D and positive n, the interval quantifies over integer finsets and the cube over finsets of n-coordinate integer vectors.",
+      "scope_and_credit": "The cube is the lattice geometry specified by Nathanson and Theorem 1. It represents a coordinate bound for all sets in the range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "D = 0 is excluded explicitly, and D = 1 is eligible if it covers the entire range. Both minima retain the positivity in the original source.",
+      "clause": "least-covering-endpoints",
+      "conclusion": "N and Nn attain feasible endpoints and are no greater than any other feasible positive D by the specification and minimality of Nat.find.",
+      "definitions": "intervalCovers and cubeCovers require 0 < D and equality with integerRange. Nat.find returns the least natural witness of each predicate.",
+      "dependencies": "Paper page 2 lines 101–102 provides bounded integer realizations, Theorem 1 identifies the unbounded ranges, and page 3 lines 140–143 defines the two least positive integers.",
+      "hypotheses": "Every bounded realization still has exactly k distinct elements. Both predicates require equality of complete cardinality sets with the same integer range.",
+      "nonvacuity": "The paper notes that the integer range is finite and has bounded integer realizations by translation. Embedding in a coordinate axis of the cube and Theorem 1 establish cube coverage for large D.",
+      "quantifiers": "For every admissible h,k,n, the target asserts witnesses H and Hn of existence of a positive covering D before comparing the minima.",
+      "scope_and_credit": "This clause preserves the extremal quantities of Problem 3. The related ordinary and restricted least-bound computations in Problem 2 are separately catalogued.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the exponent is one and both covering constructions agree through the single coordinate. The positive n guard prevents a zero denominator.",
+      "clause": "exact-root-conclusion",
+      "conclusion": "The target asserts N_n(h,k) ≤ N(h,k)^(1/n) in the exact source direction. The proof interface also permits a proof of its negation.",
+      "definitions": "Nn and N are least positive covering endpoints and are cast into ℝ before using the power with exponent 1/(n : ℝ).",
+      "dependencies": "The exact displayed inequality occurs on paper page 3 lines 144–145. The target uses the ordinary range and minimum definitions from the preceding two displayed equalities.",
+      "hypotheses": "The guards h,k ≥ 2 and n ≥ 1 apply to the whole statement. Existence of both covering endpoints is a required part of the conclusion.",
+      "nonvacuity": "The paper supplies existence for the minima. The fixed upstream result specializes h = 2, k = 3, n = 2 with actual attained endpoints, so its negation addresses the intended inequality.",
+      "quantifiers": "The target is universal in h,k,n and existential in witnesses of both minimum definitions, with the displayed inequality inside that scope.",
+      "scope_and_credit": "Nathanson posed this statement as Problem 3 in 2026. The separate TrureTuring declaration at the pinned commit refutes the same proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n = 1 the exact root equals N. For n greater than one, a nonintegral root is permitted by the real codomain.",
+      "clause": "exact-real-root",
+      "conclusion": "The real comparison uses the source’s exponent 1/n. The target has no ceiling, floor or integer division operation in that expression.",
+      "definitions": "All operands of the comparison are real numbers. The exponent 1 / (n : ℝ) is real division and the power is the real exponentiation operation.",
+      "dependencies": "The superscript 1/n in paper page 3 line 145 specifies the root. Real exponentiation and coercions in Target implement that expression.",
+      "hypotheses": "Both endpoints are positive by their covering predicates and n ≥ 1, ensuring a positive base and nonzero denominator for the root.",
+      "nonvacuity": "The cited counterexample compares real 2 with the square root of 3 at attained positive endpoints, as in the source comparison.",
+      "quantifiers": "The exponent depends on the same arbitrary positive natural dimension n quantified in the final statement.",
+      "scope_and_credit": "The exact real-root interpretation is the scope of Nathanson’s Problem 3 and the fixed TrureTuring refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6f864438e5825f58b7575d49966cca9a466ce7930c2bf930d823dae851140ccc",
+  "repository": "lean4human/L4H-20261210-071234-1596-NathansonLatticeDiameterRootBound",
+  "reviewer_operation": "site-review-W9AwSf7_kICgMu0PXDhY4uOK4WYfSKHWlgWIlkmS7zc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete text of Problem 3 on page 3, lines 140–145, has been read together with the ordinary sumset definition, integer-range definition, parameter constraints and infinity-norm cube setting on pages 1–3. The frozen README and Target preserve all these conditions, including the distinct least positive covering endpoints, equality with the entire range, existence of minima, and the exact real-root inequality for every admissible triple. Formula evidence for both locales matches the decoded publication and saved rendering review. Each declared clause is anchored to literal frozen README and Target text. Problem 1 and Problem 2 address separate computations, and the restricted geometric question is recorded separately. The fixed upstream declaration refutes this exact universal claim.",
+  "source_digest": "f91ceb1ca52f5e71ceab03033180d49c0952dc2f2b68a93e196d37a7ecf6a716",
+  "target_id": "proposition"
+}

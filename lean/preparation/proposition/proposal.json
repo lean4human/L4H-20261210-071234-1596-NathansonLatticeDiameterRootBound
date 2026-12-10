@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $h,k\\ge 2$ and $n\\ge 1$, let",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ h k n : ℕ, 2 ≤ h → 2 ≤ k → 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal R_{\\mathbb Z}(h,k)=\\{\\,|hA| \\mid A\\subseteq\\mathbb Z,\\ |A|=k\\,\\}.\n$$",
+      "id": "integer-range",
+      "lean_fragment": "def NathansonP3.integerRange (h k : ℕ) : Set ℕ :=\n  {t | ∃ A : Finset ℤ, A.card = k ∧ (nsmulRec h A).card = t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary sumset $hA$ consists of the sums of exactly $h$ elements of $A$, with repetitions allowed.",
+      "id": "ordinary-sumsets",
+      "lean_fragment": "(nsmulRec h A).card = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interval and cube include both endpoints in each coordinate, and addition in $\\mathbb Z^n$ is coordinatewise.",
+      "id": "closed-lattice-domain",
+      "lean_fragment": "def NathansonP3.cube (n D : ℕ) : Finset (Fin n → ℤ) :=\n  Fintype.piFinset (fun _ : Fin n => Finset.Icc (0 : ℤ) (D : ℤ))\n\ndef NathansonP3.intervalCovers (h k D : ℕ) : Prop :=\n  0 < D ∧ NathansonP3.integerRange h k =\n    {t | ∃ A : Finset ℤ, A.card = k ∧ A ⊆ Finset.Icc 0 (D : ℤ) ∧\n      (nsmulRec h A).card = t}\n\ndef NathansonP3.cubeCovers (h k n D : ℕ) : Prop :=\n  0 < D ∧ NathansonP3.integerRange h k =\n    {t | ∃ A : Finset (Fin n → ℤ), A.card = k ∧ A ⊆ NathansonP3.cube n D ∧\n      (nsmulRec h A).card = t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N(h,k)$ and $N_n(h,k)$ be the least positive integers $D$ that satisfy the first and second equalities below, respectively.\n\n$$\n\\begin{aligned}\n\\mathcal R_{\\mathbb Z}(h,k)\n  &= \\{\\,|hA| \\mid A\\subseteq[0,D]\\cap\\mathbb Z,\\ |A|=k\\,\\},\\\\\n\\mathcal R_{\\mathbb Z}(h,k)\n  &= \\{\\,|hA| \\mid A\\subseteq[0,D]^n\\cap\\mathbb Z^n,\\ |A|=k\\,\\}.\n\\end{aligned}\n$$",
+      "id": "least-covering-endpoints",
+      "lean_fragment": "def NathansonP3.intervalCovers (h k D : ℕ) : Prop :=\n  0 < D ∧ NathansonP3.integerRange h k =\n    {t | ∃ A : Finset ℤ, A.card = k ∧ A ⊆ Finset.Icc 0 (D : ℤ) ∧\n      (nsmulRec h A).card = t}\n\ndef NathansonP3.cubeCovers (h k n D : ℕ) : Prop :=\n  0 < D ∧ NathansonP3.integerRange h k =\n    {t | ∃ A : Finset (Fin n → ℤ), A.card = k ∧ A ⊆ NathansonP3.cube n D ∧\n      (nsmulRec h A).card = t}\n\nnoncomputable def NathansonP3.N (h k : ℕ) (H : ∃ D, NathansonP3.intervalCovers h k D) : ℕ := by\n  classical\n  exact Nat.find H\n\nnoncomputable def NathansonP3.Nn (h k n : ℕ) (H : ∃ D, NathansonP3.cubeCovers h k n D) : ℕ := by\n  classical\n  exact Nat.find H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for all such $h,k,n$,\n$$\nN_n(h,k)\\le N(h,k)^{1/n}.\n$$",
+      "id": "exact-root-conclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ h k n : ℕ, 2 ≤ h → 2 ≤ k → 1 ≤ n →\n    ∃ (H : ∃ D, NathansonP3.intervalCovers h k D) (Hn : ∃ D, NathansonP3.cubeCovers h k n D),\n      (NathansonP3.Nn h k n Hn : ℝ) ≤ (NathansonP3.N h k H : ℝ) ^ (1 / (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The right-hand side of the proposed inequality is the exact real $n$th root.",
+      "id": "exact-real-root",
+      "lean_fragment": "(NathansonP3.Nn h k n Hn : ℝ) ≤ (NathansonP3.N h k H : ℝ) ^ (1 / (n : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6f3425357b2a891eb3e8dbbbd379de5cc504b7d3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses both full-range covering conditions, their attained least positive endpoints, and the universal exact real-root comparison. The fixed TrureTuring result supplies a candidate disproof for subsequent server and repository verification.",
+      "credit": "Melvyn B. Nathanson posed Problem 3 on page 3 of arXiv:2607.20571v1 in 2026. The independent formal refutation is credited to the TrureTuring declaration D5.S3.Arith.Additive.NathansonLatticeRootRefutation.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Nathanson’s Theorem 1 identifies the ranges of ordinary sumset sizes over integers and over positive-dimensional integer lattices. Problem 3 asks whether moving to a lattice lowers the least coordinate bound required for realizing every size to the exact root of the one-dimensional bound.",
+      "statement": "For integers $h,k\\ge 2$ and $n\\ge 1$, let\n$$\n\\mathcal R_{\\mathbb Z}(h,k)=\\{\\,|hA| \\mid A\\subseteq\\mathbb Z,\\ |A|=k\\,\\}.\n$$\nLet $N(h,k)$ and $N_n(h,k)$ be the least positive integers $D$ that satisfy the first and second equalities below, respectively.\n\n$$\n\\begin{aligned}\n\\mathcal R_{\\mathbb Z}(h,k)\n  &= \\{\\,|hA| \\mid A\\subseteq[0,D]\\cap\\mathbb Z,\\ |A|=k\\,\\},\\\\\n\\mathcal R_{\\mathbb Z}(h,k)\n  &= \\{\\,|hA| \\mid A\\subseteq[0,D]^n\\cap\\mathbb Z^n,\\ |A|=k\\,\\}.\n\\end{aligned}\n$$\n\nProve or disprove that for all such $h,k,n$,\n$$\nN_n(h,k)\\le N(h,k)^{1/n}.\n$$",
+      "title": "Nathanson’s Problem 3 on an exact root bound for lattice diameters"
+    },
+    "zh": {
+      "contribution": "冻结命题保留两个完整基数范围的覆盖等式、最小正整数端点及全称的实数根式比较。已登记的 TrureTuring 声明提供同一命题的候选否证，待服务端与题仓 CI 验证。",
+      "credit": "Melvyn B. Nathanson 于 2026 年的 arXiv:2607.20571v1 第 3 页提出第 3 题。相关形式化否证归于 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的 NathansonLatticeRootRefutation.result。",
+      "motivation": "Nathanson 的定理 1 证明整数与正维整数格点的普通和集基数范围相同。第 3 题追问提高维数后，实现全部基数所需的最小坐标上界能否降到一维上界的精确实数根。",
+      "statement": "给定整数 $h,k\\ge 2$ 和 $n\\ge 1$，定义\n$$\n\\mathcal R_{\\mathbb Z}(h,k)=\\{\\,|hA| \\mid A\\subseteq\\mathbb Z,\\ |A|=k\\,\\}.\n$$\n令 $N(h,k)$ 和 $N_n(h,k)$ 分别为满足下面第一、第二个等式的最小正整数 $D$。\n\n$$\n\\begin{aligned}\n\\mathcal R_{\\mathbb Z}(h,k)\n  &= \\{\\,|hA| \\mid A\\subseteq[0,D]\\cap\\mathbb Z,\\ |A|=k\\,\\},\\\\\n\\mathcal R_{\\mathbb Z}(h,k)\n  &= \\{\\,|hA| \\mid A\\subseteq[0,D]^n\\cap\\mathbb Z^n,\\ |A|=k\\,\\}.\n\\end{aligned}\n$$\n\n证明或否证下列不等式对所有这样的 $h,k,n$ 成立。\n$$\nN_n(h,k)\\le N(h,k)^{1/n}.\n$$",
+      "title": "Nathanson 关于格点直径精确根式上界的第 3 题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071234-1596-NathansonLatticeDiameterRootBound",
+  "review_scope": {
+    "boundary_cases": "h = 2, k = 2, n = 1 and eligible D = 1 are included. D = 0 and n = 0 are outside the source domain, and repeated summands allow h > k.",
+    "correspondence": {
+      "conclusion": "The universal proposition requires existence of the two minima and their comparison as real numbers with exponent 1/(n : ℝ). The inequality direction is the source’s ≤.",
+      "correspondence": "The decoded English and Chinese statements use the same mathematical expressions and assumptions as the frozen English README. All corresponding formula spans and Lean definitions have been checked against the original paper and the saved KaTeX 0.19.1 review.",
+      "definitions": "Finset integer sets and n-coordinate integer vectors represent the source domains, nsmulRec is ordinary repeated sumset addition, equality with integerRange is complete coverage, and Nat.find supplies each least positive endpoint.",
+      "hypotheses": "All integers h,k ≥ 2 and n ≥ 1 are represented by guarded natural parameters. Each covering endpoint D is positive and each realizing set contains exactly k distinct points in its inclusive window.",
+      "reviewer": "site-review-W9AwSf7_kICgMu0PXDhY4uOK4WYfSKHWlgWIlkmS7zc",
+      "scope": "The target covers the entire ordinary-sumset Problem 3. The restricted-sumset and least-bound computation questions elsewhere in the paper are distinct source locations.",
+      "source_statement": "Paper page 3 lines 140–145 contains Problem 3 in full. Page 1 lines 21–28 defines the ordinary range, page 2 lines 101–102 specifies h,k ≥ 2 and bounded realizations, and page 3 lines 125–134 supplies the lattice cube setting."
+    },
+    "dependencies": "The target uses Mathlib finite sets, pointwise addition, finite coordinate products, Nat.find and real powers. The paper’s Theorem 1 explains the source geometry. The registered upstream result is a separate later proof candidate.",
+    "domains": "Natural h,k,n,D with the source lower bounds encode positive integer parameters. The sumsets live in ℤ and Fin n → ℤ, with cardinalities in ℕ and the comparison in ℝ.",
+    "nonvacuity": "The paper gives bounded integer realizations of the finite integer range. For positive dimension an interval embeds along one coordinate in the cube, and Theorem 1 gives equality of unrestricted ranges. Both minima therefore have actual existence witnesses.",
+    "preparer": "site-publication-6f3425357b2a891eb3e8dbbbd379de5cc504b7d3",
+    "reviewer": "site-review-W9AwSf7_kICgMu0PXDhY4uOK4WYfSKHWlgWIlkmS7zc",
+    "source_sha256": "f91ceb1ca52f5e71ceab03033180d49c0952dc2f2b68a93e196d37a7ecf6a716",
+    "target_digest": "75f3c4d096e5e16d15599f737ca83c720f1724e9b07e66d5930c6a28396e473f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "arXiv:2607.20571v1, printed and PDF p. 3, Problem 3 in full, immediately before References. The definitions and geometric setting are on pp. 1–3.",
+    "path": "README.md",
+    "prior_credit": "Melvyn B. Nathanson poses the exact inequality in Problem 3. The cited TrureTuring declaration refutes the universal assertion at $(h,k,n)=(2,3,2)$. It establishes the full range $\\mathcal R_{\\mathbb Z}(2,3)=\\{5,6\\}$ and the least positive endpoints $N(2,3)=3$ and $N_2(2,3)=2$, yielding the false inequality $2\\le\\sqrt{3}$.",
+    "revision": "6f3425357b2a891eb3e8dbbbd379de5cc504b7d3",
+    "sha256": "f91ceb1ca52f5e71ceab03033180d49c0952dc2f2b68a93e196d37a7ecf6a716"
+  },
+  "source_digest": "f91ceb1ca52f5e71ceab03033180d49c0952dc2f2b68a93e196d37a7ecf6a716",
+  "sources": {
+    "README.md": {
+      "sha256": "f91ceb1ca52f5e71ceab03033180d49c0952dc2f2b68a93e196d37a7ecf6a716"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Pointwise\n\ndef NathansonP3.integerRange (h k : ℕ) : Set ℕ :=\n  {t | ∃ A : Finset ℤ, A.card = k ∧ (nsmulRec h A).card = t}\n\ndef NathansonP3.cube (n D : ℕ) : Finset (Fin n → ℤ) :=\n  Fintype.piFinset (fun _ : Fin n => Finset.Icc (0 : ℤ) (D : ℤ))\n\ndef NathansonP3.intervalCovers (h k D : ℕ) : Prop :=\n  0 < D ∧ NathansonP3.integerRange h k =\n    {t | ∃ A : Finset ℤ, A.card = k ∧ A ⊆ Finset.Icc 0 (D : ℤ) ∧\n      (nsmulRec h A).card = t}\n\ndef NathansonP3.cubeCovers (h k n D : ℕ) : Prop :=\n  0 < D ∧ NathansonP3.integerRange h k =\n    {t | ∃ A : Finset (Fin n → ℤ), A.card = k ∧ A ⊆ NathansonP3.cube n D ∧\n      (nsmulRec h A).card = t}\n\nnoncomputable def NathansonP3.N (h k : ℕ) (H : ∃ D, NathansonP3.intervalCovers h k D) : ℕ := by\n  classical\n  exact Nat.find H\n\nnoncomputable def NathansonP3.Nn (h k n : ℕ) (H : ∃ D, NathansonP3.cubeCovers h k n D) : ℕ := by\n  classical\n  exact Nat.find H\n\ndef wishpool_target_prop : Prop :=\n  ∀ h k n : ℕ, 2 ≤ h → 2 ≤ k → 1 ≤ n →\n    ∃ (H : ∃ D, NathansonP3.intervalCovers h k D) (Hn : ∃ D, NathansonP3.cubeCovers h k n D),\n      (NathansonP3.Nn h k n Hn : ℝ) ≤ (NathansonP3.N h k H : ℝ) ^ (1 / (n : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "75f3c4d096e5e16d15599f737ca83c720f1724e9b07e66d5930c6a28396e473f"
+  },
+  "target_id": "proposition"
+}
