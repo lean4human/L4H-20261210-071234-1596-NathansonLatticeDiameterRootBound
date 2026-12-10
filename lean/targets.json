@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071234-1596-NathansonLatticeDiameterRootBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $h,k\\ge 2$ and $n\\ge 1$, let\n$$\n\\mathcal R_{\\mathbb Z}(h,k)=\\{\\,|hA| \\mid A\\subseteq\\mathbb Z,\\ |A|=k\\,\\}.\n$$\nLet $N(h,k)$ and $N_n(h,k)$ be the least positive integers $D$ that satisfy the first and second equalities below, respectively.\n\n$$\n\\begin{aligned}\n\\mathcal R_{\\mathbb Z}(h,k)\n  &= \\{\\,|hA| \\mid A\\subseteq[0,D]\\cap\\mathbb Z,\\ |A|=k\\,\\},\\\\\n\\mathcal R_{\\mathbb Z}(h,k)\n  &= \\{\\,|hA| \\mid A\\subseteq[0,D]^n\\cap\\mathbb Z^n,\\ |A|=k\\,\\}.\n\\end{aligned}\n$$\n\nProve or disprove that for all such $h,k,n$,\n$$\nN_n(h,k)\\le N(h,k)^{1/n}.\n$$",
+          "title": "Nathanson’s Problem 3 on an exact root bound for lattice diameters",
+          "value": "The question asks whether the least coordinate bound for realizing every ordinary sumset size shrinks by the exact root as the ambient lattice dimension increases."
+        },
+        "zh": {
+          "statement": "给定整数 $h,k\\ge 2$ 和 $n\\ge 1$，定义\n$$\n\\mathcal R_{\\mathbb Z}(h,k)=\\{\\,|hA| \\mid A\\subseteq\\mathbb Z,\\ |A|=k\\,\\}.\n$$\n令 $N(h,k)$ 和 $N_n(h,k)$ 分别为满足下面第一、第二个等式的最小正整数 $D$。\n\n$$\n\\begin{aligned}\n\\mathcal R_{\\mathbb Z}(h,k)\n  &= \\{\\,|hA| \\mid A\\subseteq[0,D]\\cap\\mathbb Z,\\ |A|=k\\,\\},\\\\\n\\mathcal R_{\\mathbb Z}(h,k)\n  &= \\{\\,|hA| \\mid A\\subseteq[0,D]^n\\cap\\mathbb Z^n,\\ |A|=k\\,\\}.\n\\end{aligned}\n$$\n\n证明或否证下列不等式对所有这样的 $h,k,n$ 成立。\n$$\nN_n(h,k)\\le N(h,k)^{1/n}.\n$$",
+          "title": "Nathanson 关于格点直径精确根式上界的第 3 题",
+          "value": "这道题问的是提高格点空间的维数后，实现普通和集全部可能基数所需的最小坐标上界能否降到一维上界的精确 $n$ 次根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melvyn B. Nathanson"
+        ],
+        "locator": "arXiv:2607.20571v1, printed and PDF p. 3, Problem 3 in full, immediately before References. The definitions and geometric setting are on pp. 1–3.",
+        "path": "README.md",
+        "prior_credit": "Melvyn B. Nathanson poses the exact inequality in Problem 3. The cited TrureTuring declaration refutes the universal assertion at $(h,k,n)=(2,3,2)$. It establishes the full range $\\mathcal R_{\\mathbb Z}(2,3)=\\{5,6\\}$ and the least positive endpoints $N(2,3)=3$ and $N_2(2,3)=2$, yielding the false inequality $2\\le\\sqrt{3}$.",
+        "revision": "6f3425357b2a891eb3e8dbbbd379de5cc504b7d3",
+        "sha256": "f91ceb1ca52f5e71ceab03033180d49c0952dc2f2b68a93e196d37a7ecf6a716"
+      },
+      "state": "preparing",
+      "target_digest": "75f3c4d096e5e16d15599f737ca83c720f1724e9b07e66d5930c6a28396e473f"
+    }
+  }
 }
