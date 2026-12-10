@@ -24,6 +24,30 @@
           "value": "这道题问的是提高格点空间的维数后，实现普通和集全部可能基数所需的最小坐标上界能否降到一维上界的精确 $n$ 次根。"
         }
       },
+      "review": {
+        "boundary_cases": "h = 2, k = 2, n = 1 and eligible D = 1 are included. D = 0 and n = 0 are outside the source domain, and repeated summands allow h > k.",
+        "correspondence": {
+          "conclusion": "The universal proposition requires existence of the two minima and their comparison as real numbers with exponent 1/(n : ℝ). The inequality direction is the source’s ≤.",
+          "correspondence": "The decoded English and Chinese statements use the same mathematical expressions and assumptions as the frozen English README. All corresponding formula spans and Lean definitions have been checked against the original paper and the saved KaTeX 0.19.1 review.",
+          "definitions": "Finset integer sets and n-coordinate integer vectors represent the source domains, nsmulRec is ordinary repeated sumset addition, equality with integerRange is complete coverage, and Nat.find supplies each least positive endpoint.",
+          "hypotheses": "All integers h,k ≥ 2 and n ≥ 1 are represented by guarded natural parameters. Each covering endpoint D is positive and each realizing set contains exactly k distinct points in its inclusive window.",
+          "reviewer": "site-review-W9AwSf7_kICgMu0PXDhY4uOK4WYfSKHWlgWIlkmS7zc",
+          "scope": "The target covers the entire ordinary-sumset Problem 3. The restricted-sumset and least-bound computation questions elsewhere in the paper are distinct source locations.",
+          "source_statement": "Paper page 3 lines 140–145 contains Problem 3 in full. Page 1 lines 21–28 defines the ordinary range, page 2 lines 101–102 specifies h,k ≥ 2 and bounded realizations, and page 3 lines 125–134 supplies the lattice cube setting."
+        },
+        "dependencies": "The target uses Mathlib finite sets, pointwise addition, finite coordinate products, Nat.find and real powers. The paper’s Theorem 1 explains the source geometry. The registered upstream result is a separate later proof candidate.",
+        "domains": "Natural h,k,n,D with the source lower bounds encode positive integer parameters. The sumsets live in ℤ and Fin n → ℤ, with cardinalities in ℕ and the comparison in ℝ.",
+        "evidence": {
+          "audit_sha256": "86b8dbacbcb3932a79d67f898f774172b449e814257c21a4d9be29536c0c1dae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6f864438e5825f58b7575d49966cca9a466ce7930c2bf930d823dae851140ccc"
+        },
+        "nonvacuity": "The paper gives bounded integer realizations of the finite integer range. For positive dimension an interval embeds along one coordinate in the cube, and Theorem 1 gives equality of unrestricted ranges. Both minima therefore have actual existence witnesses.",
+        "preparer": "site-publication-6f3425357b2a891eb3e8dbbbd379de5cc504b7d3",
+        "reviewer": "site-review-W9AwSf7_kICgMu0PXDhY4uOK4WYfSKHWlgWIlkmS7zc",
+        "source_sha256": "f91ceb1ca52f5e71ceab03033180d49c0952dc2f2b68a93e196d37a7ecf6a716",
+        "target_digest": "75f3c4d096e5e16d15599f737ca83c720f1724e9b07e66d5930c6a28396e473f"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "6f3425357b2a891eb3e8dbbbd379de5cc504b7d3",
         "sha256": "f91ceb1ca52f5e71ceab03033180d49c0952dc2f2b68a93e196d37a7ecf6a716"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "75f3c4d096e5e16d15599f737ca83c720f1724e9b07e66d5930c6a28396e473f"
     }
   }
